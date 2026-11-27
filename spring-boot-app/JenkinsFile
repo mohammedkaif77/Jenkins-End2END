@@ -8,8 +8,7 @@ pipeline {
   stages {
     stage('Checkout') {
       steps {
-        sh 'echo passed'
-        //git branch: 'main', url: 'https://github.com/mohammedkaif77/Jenkins-End2END.git'
+          git branch: 'main', url: 'https://github.com/mohammedkaif77/Jenkins-End2END.git'
       }
     }
     stage('Build and Test') {
@@ -21,7 +20,7 @@ pipeline {
     }
     stage('Static Code Analysis') {
       environment {
-        SONAR_URL = "http://34.201.116.83:9000"
+        SONAR_URL = "http://40.192.11.178:9000"
       }
       steps {
         withCredentials([string(credentialsId: 'sonarqube', variable: 'SONAR_AUTH_TOKEN')]) {
