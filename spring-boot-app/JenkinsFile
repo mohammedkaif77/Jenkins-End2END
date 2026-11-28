@@ -2,7 +2,7 @@ pipeline {
     agent {
         docker {
             image 'kaif-maven-agent:v1'
-            args '--user 104:109 --group-add 110 -v /var/run/docker.sock:/var/run/docker.sock'
+            args '--user 104:109 --group-add 110 -e HOME=/tmp -e DOCKER_CONFIG=/tmp/.docker -v /var/run/docker.sock:/var/run/docker.sock'
         }
     }
 
