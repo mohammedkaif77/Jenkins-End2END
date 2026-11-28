@@ -16,6 +16,6 @@ spec:
     spec:
       containers:
       - name: spring-boot-app
-        image: nano ~/Jenkins-End2END/spring-boot-app-manifests/deployment.yml
+        image: image: kaif739/jenkins-end2end:replaceImageTag
         ports:
         - containerPort: 8080
