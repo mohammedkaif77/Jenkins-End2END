@@ -1,67 +1,111 @@
 pipeline {
- agent {
-    docker {
-        image 'kaif-maven-agent:v1'
-        args '--user root -v /var/run/docker.sock:/var/run/docker.sock'
-    }
-}
-  stages {
-    stage('Checkout') {
-      steps {
-          git branch: 'main', url: 'https://github.com/mohammedkaif77/Jenkins-End2END.git'
-      }
-    }
-    stage('Build and Test') {
-      steps {
-        sh 'ls -ltr'
-        // build the project and create a JAR file
-        sh 'cd java-maven-sonar-argocd-helm-k8s/spring-boot-app && mvn clean package'
-      }
-    }
-    stage('Static Code Analysis') {
-      environment {
-        SONAR_URL = "http://40.192.11.178:9000"
-      }
-      steps {
-        withCredentials([string(credentialsId: 'sonarqube', variable: 'SONAR_AUTH_TOKEN')]) {
-          sh 'cd java-maven-sonar-argocd-helm-k8s/spring-boot-app && mvn sonar:sonar -Dsonar.login=$SONAR_AUTH_TOKEN -Dsonar.host.url=${SONAR_URL}'
+    agent {
+        docker {
+            image 'kaif-maven-agent:v1'
+            args '--user root -v /var/run/docker.sock:/var/run/docker.sock'
         }
-      }
     }
-    stage('Build and Push Docker Image') {
-      environment {
+
+    environment {
         DOCKER_IMAGE = "kaif739/jenkins-end2end:${BUILD_NUMBER}"
-        // DOCKERFILE_LOCATION = "spring-boot-app/Dockerfile"
-        REGISTRY_CREDENTIALS = credentials('docker-cred')
-      }
-      steps {
-        script {
-            sh 'cd spring-boot-app && docker build -t ${DOCKER_IMAGE} .'
-            def dockerImage = docker.image("${DOCKER_IMAGE}")
-            docker.withRegistry('https://index.docker.io/v1/', "docker-cred") {
-                dockerImage.push()
+        SONAR_URL = "http://40.192.11.178:9000"
+    }
+
+    stages {
+
+        stage('Checkout') {
+            steps {
+                git branch: 'main',
+                    url: 'https://github.com/mohammedkaif77/Jenkins-End2END.git'
             }
         }
-      }
-    }
-    stage('Update Deployment File') {
-        environment {
-            GIT_REPO_NAME = "Jenkins-End2END"
-            GIT_USER_NAME = "mohammedkaif77"
+
+        stage('Build and Test') {
+            steps {
+                dir('spring-boot-app') {
+                    sh 'mvn clean package'
+                }
+            }
         }
-        steps {
-            withCredentials([string(credentialsId: 'github', variable: 'GITHUB_TOKEN')]) {
-                sh '''
-                    git config user.email "kaif09390@gmail.com"
-                    git config user.name "mohammedkaif77"
-                    BUILD_NUMBER=${BUILD_NUMBER}
-                    sed -i "s/replaceImageTag/${BUILD_NUMBER}/g" spring-boot-app-manifests/deployment.yml
-                    git add spring-boot-app-manifests/deployment.yml
-                    git commit -m "Update deployment image to version ${BUILD_NUMBER}"
-                    git push https://${GITHUB_TOKEN}@github.com/${GIT_USER_NAME}/${GIT_REPO_NAME} HEAD:main
-                '''
+
+        stage('Static Code Analysis') {
+            steps {
+                withCredentials([
+                    string(credentialsId: 'sonarqube', variable: 'SONAR_AUTH_TOKEN')
+                ]) {
+                    dir('spring-boot-app') {
+                        sh '''
+                            mvn sonar:sonar \
+                            -Dsonar.host.url=${SONAR_URL} \
+                            -Dsonar.token=${SONAR_AUTH_TOKEN}
+                        '''
+                    }
+                }
+            }
+        }
+
+        stage('Build and Push Docker Image') {
+            steps {
+                script {
+                    dir('spring-boot-app') {
+                        sh 'docker build -t ${DOCKER_IMAGE} .'
+
+                        docker.withRegistry(
+                            'https://index.docker.io/v1/',
+                            'docker-cred'
+                        ) {
+                            docker.image("${DOCKER_IMAGE}").push()
+                        }
+                    }
+                }
+            }
+        }
+
+        stage('Update Deployment File') {
+            steps {
+                withCredentials([
+                    string(credentialsId: 'github-token', variable: 'GITHUB_TOKEN')
+                ]) {
+                    sh '''
+                        set +x
+
+                        git config user.email "kaif09390@gmail.com"
+                        git config user.name "Mohammed Kaif"
+
+                        sed -i "s|replaceImageTag|${BUILD_NUMBER}|g" \
+                        spring-boot-app-manifests/deployment.yml
+
+                        git add spring-boot-app-manifests/deployment.yml
+
+                        if ! git diff --cached --quiet; then
+
+                            git commit -m "Update deployment image to version ${BUILD_NUMBER}"
+
+                            AUTH=$(printf 'x-access-token:%s' "$GITHUB_TOKEN" | base64 -w 0)
+
+                            git -c http.extraheader="AUTHORIZATION: basic ${AUTH}" \
+                            push origin HEAD:main
+
+                        else
+                            echo "No deployment changes to commit."
+                        fi
+                    '''
+                }
             }
         }
     }
-  }
+
+    post {
+        success {
+            echo 'CI/CD Pipeline completed successfully!'
+        }
+
+        failure {
+            echo 'CI/CD Pipeline failed. Please check the Jenkins console output.'
+        }
+
+        always {
+            echo 'Pipeline execution finished.'
+        }
+    }
 }
