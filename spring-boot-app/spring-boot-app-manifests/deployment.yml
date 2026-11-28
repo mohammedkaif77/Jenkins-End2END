@@ -16,6 +16,6 @@ spec:
     spec:
       containers:
         - name: spring-boot-app
-          image: kaif739/jenkins-end2end:27
+          image: kaif739/jenkins-end2end:28
           ports:
             - containerPort: 8080
