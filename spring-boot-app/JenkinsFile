@@ -87,9 +87,12 @@ pipeline {
 
                         DEPLOY_FILE="$REPO_DIR/spring-boot-app/spring-boot-app-manifests/deployment.yml"
 
-                        echo "Updating deployment image tag..."
+                        echo "Updating deployment image to ${DOCKER_IMAGE}..."
 
-                        sed -i "s/replaceImageTag/${BUILD_NUMBER}/g" "$DEPLOY_FILE"
+                        sed -i "s#image: kaif739/jenkins-end2end:.*#image: ${DOCKER_IMAGE}#" "$DEPLOY_FILE"
+
+                        echo "Updated image:"
+                        grep 'image:' "$DEPLOY_FILE"
 
                         git -C "$REPO_DIR" config user.email "kaif09390@gmail.com"
                         git -C "$REPO_DIR" config user.name "mohammedkaif77"
@@ -98,7 +101,7 @@ pipeline {
 
                         if ! git -C "$REPO_DIR" diff --cached --quiet; then
 
-                            git -C "$REPO_DIR" commit -m "Update deployment image to version ${BUILD_NUMBER}"
+                            git -C "$REPO_DIR" commit -m "[skip ci] Update deployment image to ${BUILD_NUMBER}"
 
                             git -C "$REPO_DIR" \
                                 -c http.extraheader="AUTHORIZATION: basic $AUTH" \
