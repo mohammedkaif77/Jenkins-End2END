@@ -36,8 +36,8 @@ pipeline {
                     dir('spring-boot-app') {
                         sh '''
                             mvn org.sonarsource.scanner.maven:sonar-maven-plugin:5.1.0.4751:sonar \
-                             -Dsonar.host.url=${SONAR_URL} \
-                             -Dsonar.token=${SONAR_AUTH_TOKEN}
+                                -Dsonar.host.url=${SONAR_URL} \
+                                -Dsonar.token=${SONAR_AUTH_TOKEN}
                         '''
                     }
                 }
@@ -67,27 +67,47 @@ pipeline {
                     string(credentialsId: 'github-token', variable: 'GITHUB_TOKEN')
                 ]) {
                     sh '''
+                        set -eu
                         set +x
 
-                        git config user.email "kaif09390@gmail.com"
-                        git config user.name "mohammedkaif77"
+                        REPO_DIR="$WORKSPACE/repo-update"
 
-                        sed -i "s|replaceImageTag|${BUILD_NUMBER}|g" \
-                        spring-boot-app-manifests/deployment.yml
+                        echo "Preparing fresh Git repository..."
 
-                        git add spring-boot-app-manifests/deployment.yml
+                        rm -rf "$REPO_DIR"
 
-                        if ! git diff --cached --quiet; then
+                        AUTH=$(printf 'x-access-token:%s' "$GITHUB_TOKEN" | base64 | tr -d '\\n')
 
-                            git commit -m "Update deployment image to version ${BUILD_NUMBER}"
+                        git -c http.extraheader="AUTHORIZATION: basic $AUTH" \
+                            clone --branch main \
+                            https://github.com/mohammedkaif77/Jenkins-End2END.git \
+                            "$REPO_DIR"
 
-                            AUTH=$(printf 'x-access-token:%s' "$GITHUB_TOKEN" | base64 -w 0)
+                        echo "Repository cloned successfully."
 
-                            git -c http.extraheader="AUTHORIZATION: basic ${AUTH}" \
-                            push origin HEAD:main
+                        DEPLOY_FILE="$REPO_DIR/spring-boot-app/spring-boot-app-manifests/deployment.yml"
+
+                        echo "Updating deployment image tag..."
+
+                        sed -i "s/replaceImageTag/${BUILD_NUMBER}/g" "$DEPLOY_FILE"
+
+                        git -C "$REPO_DIR" config user.email "kaif09390@gmail.com"
+                        git -C "$REPO_DIR" config user.name "mohammedkaif77"
+
+                        git -C "$REPO_DIR" add spring-boot-app/spring-boot-app-manifests/deployment.yml
+
+                        if ! git -C "$REPO_DIR" diff --cached --quiet; then
+
+                            git -C "$REPO_DIR" commit -m "Update deployment image to version ${BUILD_NUMBER}"
+
+                            git -C "$REPO_DIR" \
+                                -c http.extraheader="AUTHORIZATION: basic $AUTH" \
+                                push origin HEAD:main
+
+                            echo "Deployment file updated successfully!"
 
                         else
-                            echo "No deployment changes to commit."
+                            echo "No changes to commit."
                         fi
                     '''
                 }
