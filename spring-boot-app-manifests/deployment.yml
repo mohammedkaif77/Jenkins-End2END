@@ -1,21 +1,33 @@
-apiVersion: apps/v1
-kind: Deployment
-metadata:
-  name: spring-boot-app
-  labels:
-    app: spring-boot-app
-spec:
-  replicas: 2
-  selector:
-    matchLabels:
-      app: spring-boot-app
-  template:
-    metadata:
-      labels:
-        app: spring-boot-app
-    spec:
-      containers:
-      - name: spring-boot-app
-        image: image: kaif739/jenkins-end2end:replaceImageTag
-        ports:
-        - containerPort: 8080
+stage('Update Deployment File') {
+    steps {
+        script {
+            // Ensure repository is available
+            checkout scm
+
+            withCredentials([string(credentialsId: 'github-token', variable: 'GITHUB_TOKEN')]) {
+                sh '''
+                    set -e
+
+                    cd "$WORKSPACE"
+
+                    echo "Current directory:"
+                    pwd
+
+                    echo "Checking Git repository:"
+                    git rev-parse --show-toplevel
+
+                    git config user.email "kaif09390@gmail.com"
+                    git config user.name "mohammedkaif77"
+
+                    sed -i "s/replaceImageTag/${BUILD_NUMBER}/g" spring-boot-app/spring-boot-app-manifests/deployment.yml
+
+                    git add spring-boot-app/spring-boot-app-manifests/deployment.yml
+
+                    git commit -m "Update deployment image to version ${BUILD_NUMBER}" || echo "No changes to commit"
+
+                    git push https://${GITHUB_TOKEN}@github.com/mohammedkaif77/Jenkins-End2END.git HEAD:main
+                '''
+            }
+        }
+    }
+}
