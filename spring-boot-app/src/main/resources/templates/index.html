@@ -2,266 +2,208 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Spring Boot CI/CD Project</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My DevOps CI/CD Project</title>
 
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Segoe UI', sans-serif;
-        }
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
 
-        body {
-            background: linear-gradient(135deg, #0f172a, #172554, #312e81);
-            color: white;
-            min-height: 100vh;
-        }
+body {
+    height: 100vh;
+    overflow: hidden;
+    background: linear-gradient(135deg, #080f25, #172554, #312e81);
+    color: white;
+    display: flex;
+    flex-direction: column;
+}
 
-        nav {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 25px 8%;
-            border-bottom: 1px solid rgba(255,255,255,0.1);
-        }
+nav {
+    height: 75px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 8%;
+    border-bottom: 1px solid #ffffff20;
+}
 
-        nav h2 {
-            color: #38bdf8;
-            font-size: 25px;
-        }
+nav h2 {
+    color: #38bdf8;
+    font-size: 23px;
+}
 
-        nav span {
-            color: #cbd5e1;
-            font-size: 14px;
-        }
+nav span {
+    color: #cbd5e1;
+    font-size: 13px;
+}
 
-        .hero {
-            text-align: center;
-            padding: 100px 20px 60px;
-        }
+main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 15px 5%;
+}
 
-        .badge {
-            display: inline-block;
-            padding: 9px 20px;
-            border-radius: 30px;
-            background: rgba(34,197,94,0.15);
-            color: #4ade80;
-            border: 1px solid rgba(74,222,128,0.3);
-            margin-bottom: 25px;
-        }
+.badge {
+    background: #14532d;
+    color: #86efac;
+    padding: 8px 18px;
+    border-radius: 30px;
+    font-size: 13px;
+    margin-bottom: 22px;
+}
 
-        .hero h1 {
-            font-size: 52px;
-            margin-bottom: 20px;
-        }
+h1 {
+    font-size: clamp(32px, 4.5vw, 54px);
+    margin-bottom: 15px;
+}
 
-        .hero h1 span {
-            color: #38bdf8;
-        }
+h1 span {
+    color: #38bdf8;
+}
 
-        .hero p {
-            color: #cbd5e1;
-            font-size: 18px;
-            max-width: 650px;
-            margin: auto;
-            line-height: 1.7;
-        }
+.description {
+    color: #cbd5e1;
+    font-size: 16px;
+    max-width: 650px;
+    line-height: 1.6;
+}
 
-        .buttons {
-            margin-top: 35px;
-        }
+.buttons {
+    margin: 25px 0 35px;
+}
 
-        .btn {
-            display: inline-block;
-            padding: 13px 28px;
-            margin: 8px;
-            border-radius: 8px;
-            text-decoration: none;
-            font-weight: bold;
-            transition: 0.3s;
-        }
+.btn {
+    display: inline-block;
+    padding: 12px 25px;
+    margin: 5px;
+    border-radius: 7px;
+    text-decoration: none;
+    font-weight: 600;
+}
 
-        .primary {
-            background: #38bdf8;
-            color: #0f172a;
-        }
+.primary {
+    background: #38bdf8;
+    color: #08152d;
+}
 
-        .secondary {
-            border: 1px solid #38bdf8;
-            color: #38bdf8;
-        }
+.secondary {
+    border: 1px solid #38bdf8;
+    color: #38bdf8;
+}
 
-        .btn:hover {
-            transform: translateY(-4px);
-        }
+h2.section-title {
+    font-size: 21px;
+    margin-bottom: 18px;
+}
 
-        .section {
-            padding: 50px 8%;
-            text-align: center;
-        }
+.technologies {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    max-width: 850px;
+}
 
-        .section h2 {
-            font-size: 30px;
-            margin-bottom: 35px;
-        }
+.tech {
+    padding: 13px 20px;
+    background: #ffffff10;
+    border: 1px solid #ffffff25;
+    border-radius: 9px;
+    color: #e2e8f0;
+    font-size: 14px;
+}
 
-        .cards {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-            gap: 20px;
-        }
+.tech strong {
+    color: #38bdf8;
+}
 
-        .card {
-            background: rgba(255,255,255,0.07);
-            border: 1px solid rgba(255,255,255,0.12);
-            padding: 30px 15px;
-            border-radius: 15px;
-            transition: 0.3s;
-        }
+footer {
+    padding: 15px;
+    text-align: center;
+    font-size: 12px;
+    color: #94a3b8;
+    border-top: 1px solid #ffffff20;
+}
 
-        .card:hover {
-            transform: translateY(-7px);
-            background: rgba(56,189,248,0.12);
-        }
+@media(max-width: 600px) {
+    nav {
+        padding: 0 4%;
+    }
 
-        .card h3 {
-            color: #38bdf8;
-            margin-bottom: 12px;
-        }
+    nav span {
+        display: none;
+    }
 
-        .card p {
-            color: #cbd5e1;
-            font-size: 14px;
-        }
+    .description {
+        font-size: 14px;
+    }
 
-        .about {
-            max-width: 800px;
-            margin: 40px auto;
-            padding: 35px;
-            background: rgba(255,255,255,0.06);
-            border-radius: 15px;
-            line-height: 1.8;
-            color: #cbd5e1;
-            text-align: center;
-        }
+    .tech {
+        padding: 9px 12px;
+        font-size: 12px;
+    }
 
-        footer {
-            text-align: center;
-            padding: 25px;
-            color: #94a3b8;
-            border-top: 1px solid rgba(255,255,255,0.1);
-            margin-top: 50px;
-        }
-
-        @media(max-width: 600px) {
-            .hero h1 {
-                font-size: 35px;
-            }
-
-            nav {
-                padding: 20px;
-            }
-        }
-    </style>
+    .buttons {
+        margin: 18px 0 25px;
+    }
+}
+</style>
 </head>
 
 <body>
 
-    <nav>
-        <h2>⚡ DevOps Project</h2>
-        <span>Spring Boot | CI/CD | Kubernetes</span>
-    </nav>
+<nav>
+    <h2>⚡ DEVOPS PROJECT</h2>
+    <span>Spring Boot | CI/CD | GitOps</span>
+</nav>
 
-    <section class="hero">
-        <div class="badge">● Application Successfully Deployed</div>
+<main>
 
-        <h1>Welcome to My <span>CI/CD Project</span></h1>
+    <div class="badge">● APPLICATION SUCCESSFULLY DEPLOYED</div>
 
-        <p>
-            I have successfully built and deployed a Spring Boot application
-            using Maven, Jenkins, Docker, Kubernetes and Argo CD.
-            Experience automated CI/CD and GitOps deployment in action.
-        </p>
+    <h1>Welcome to My <span>CI/CD Project</span></h1>
 
-        <div class="buttons">
-            <a href="https://github.com/mohammedkaif77"
-               target="_blank" class="btn primary">
-                GitHub Profile
-            </a>
+    <p class="description">
+        Successfully built and deployed a Spring Boot application
+        using an automated CI/CD pipeline with Jenkins, Docker,
+        Kubernetes and Argo CD.
+    </p>
 
-            <a href="https://www.linkedin.com/in/mohammed-kaif12/"
-               target="_blank" class="btn secondary">
-                LinkedIn Profile
-            </a>
-        </div>
-    </section>
+    <div class="buttons">
+        <a href="https://github.com/mohammedkaif77"
+           target="_blank" class="btn primary">GitHub Profile ↗</a>
 
-    <section class="section">
-        <h2>Technologies Used</h2>
+        <a href="https://www.linkedin.com/in/mohammed-kaif12/"
+           target="_blank" class="btn secondary">LinkedIn ↗</a>
+    </div>
 
-        <div class="cards">
+    <h2 class="section-title">Technologies & Tools</h2>
 
-            <div class="card">
-                <h3>☕ Java</h3>
-                <p>Spring Boot Application</p>
-            </div>
+    <div class="technologies">
+        <div class="tech"><strong>Java</strong> / Spring Boot</div>
+        <div class="tech"><strong>Maven</strong> Build</div>
+        <div class="tech"><strong>Jenkins</strong> CI/CD</div>
+        <div class="tech"><strong>SonarQube</strong> Analysis</div>
+        <div class="tech"><strong>Docker</strong> Containers</div>
+        <div class="tech"><strong>Kubernetes</strong> Orchestration</div>
+        <div class="tech"><strong>Argo CD</strong> GitOps</div>
+        <div class="tech"><strong>GitHub</strong> Version Control</div>
+    </div>
 
-            <div class="card">
-                <h3>🔨 Maven</h3>
-                <p>Build Automation</p>
-            </div>
+</main>
 
-            <div class="card">
-                <h3>⚙ Jenkins</h3>
-                <p>CI/CD Pipeline</p>
-            </div>
-
-            <div class="card">
-                <h3>🐳 Docker</h3>
-                <p>Containerization</p>
-            </div>
-
-            <div class="card">
-                <h3>☸ Kubernetes</h3>
-                <p>Container Orchestration</p>
-            </div>
-
-            <div class="card">
-                <h3>🚀 Argo CD</h3>
-                <p>GitOps Continuous Delivery</p>
-            </div>
-
-            <div class="card">
-                <h3>🔍 SonarQube</h3>
-                <p>Code Quality Analysis</p>
-            </div>
-
-        </div>
-    </section>
-
-    <section class="section">
-        <h2>About This Project</h2>
-
-        <div class="about">
-            This project demonstrates an end-to-end automated CI/CD workflow.
-            Whenever code is pushed to GitHub, Jenkins automatically triggers
-            the pipeline, builds the application using Maven, analyzes code
-            with SonarQube, creates a Docker image and pushes it to Docker Hub.
-            Argo CD synchronizes Kubernetes manifests and deploys the updated
-            application.
-            <br><br>
-            <strong style="color:#38bdf8;">
-                Built to learn, automated to deploy!
-            </strong>
-        </div>
-    </section>
-
-    <footer>
-        © 2026 | Spring Boot CI/CD Project | Built with ❤️
-    </footer>
+<footer>
+    © 2026 | End-to-End DevOps CI/CD Project | Built with passion
+</footer>
 
 </body>
 </html>
