@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -23,12 +24,13 @@ body {
 }
 
 nav {
-    height: 75px;
+    height: 70px;
     display: flex;
     align-items: center;
     justify-content: space-between;
     padding: 0 8%;
     border-bottom: 1px solid #ffffff20;
+    flex-shrink: 0;
 }
 
 nav h2 {
@@ -48,7 +50,7 @@ main {
     justify-content: center;
     align-items: center;
     text-align: center;
-    padding: 15px 5%;
+    padding: 12px 5%;
 }
 
 .badge {
@@ -57,12 +59,12 @@ main {
     padding: 8px 18px;
     border-radius: 30px;
     font-size: 13px;
-    margin-bottom: 22px;
+    margin-bottom: 17px;
 }
 
 h1 {
-    font-size: clamp(32px, 4.5vw, 54px);
-    margin-bottom: 15px;
+    font-size: clamp(32px, 4vw, 50px);
+    margin-bottom: 14px;
 }
 
 h1 span {
@@ -71,22 +73,27 @@ h1 span {
 
 .description {
     color: #cbd5e1;
-    font-size: 16px;
-    max-width: 650px;
-    line-height: 1.6;
+    font-size: 15px;
+    max-width: 780px;
+    line-height: 1.7;
 }
 
 .buttons {
-    margin: 25px 0 35px;
+    margin: 19px 0 24px;
 }
 
 .btn {
     display: inline-block;
-    padding: 12px 25px;
+    padding: 11px 24px;
     margin: 5px;
     border-radius: 7px;
     text-decoration: none;
     font-weight: 600;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    transform: translateY(-3px);
 }
 
 .primary {
@@ -100,37 +107,59 @@ h1 span {
 }
 
 h2.section-title {
-    font-size: 21px;
-    margin-bottom: 18px;
+    font-size: 20px;
+    margin-bottom: 15px;
 }
 
 .technologies {
     display: flex;
     justify-content: center;
     flex-wrap: wrap;
-    gap: 12px;
-    max-width: 850px;
+    gap: 10px;
+    max-width: 900px;
 }
 
 .tech {
-    padding: 13px 20px;
+    padding: 11px 17px;
     background: #ffffff10;
     border: 1px solid #ffffff25;
     border-radius: 9px;
     color: #e2e8f0;
-    font-size: 14px;
+    font-size: 13px;
 }
 
 .tech strong {
     color: #38bdf8;
 }
 
+.workflow {
+    margin-top: 22px;
+    max-width: 850px;
+    padding: 15px 22px;
+    border: 1px solid #ffffff20;
+    border-radius: 12px;
+    background: #ffffff09;
+}
+
+.workflow h3 {
+    color: #38bdf8;
+    font-size: 16px;
+    margin-bottom: 7px;
+}
+
+.workflow p {
+    color: #cbd5e1;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
 footer {
-    padding: 15px;
+    padding: 13px;
     text-align: center;
     font-size: 12px;
     color: #94a3b8;
     border-top: 1px solid #ffffff20;
+    flex-shrink: 0;
 }
 
 @media(max-width: 600px) {
@@ -142,17 +171,30 @@ footer {
         display: none;
     }
 
-    .description {
-        font-size: 14px;
+    main {
+        padding: 8px 4%;
     }
 
-    .tech {
-        padding: 9px 12px;
+    .description {
         font-size: 12px;
     }
 
+    .tech {
+        padding: 7px 10px;
+        font-size: 11px;
+    }
+
+    .workflow {
+        margin-top: 13px;
+        padding: 10px;
+    }
+
+    .workflow p {
+        font-size: 11px;
+    }
+
     .buttons {
-        margin: 18px 0 25px;
+        margin: 12px 0 16px;
     }
 }
 </style>
@@ -172,9 +214,11 @@ footer {
     <h1>Welcome to My <span>CI/CD Project</span></h1>
 
     <p class="description">
-        Successfully built and deployed a Spring Boot application
-        using an automated CI/CD pipeline with Jenkins, Docker,
-        Kubernetes and Argo CD.
+        I have successfully built and deployed a Spring Boot application
+        using an end-to-end automated CI/CD pipeline. This project
+        demonstrates continuous integration, automated code quality
+        analysis, containerization and GitOps-based continuous delivery
+        using modern DevOps tools and technologies.
     </p>
 
     <div class="buttons">
@@ -182,7 +226,7 @@ footer {
            target="_blank" class="btn primary">GitHub Profile ↗</a>
 
         <a href="https://www.linkedin.com/in/mohammed-kaif12/"
-           target="_blank" class="btn secondary">LinkedIn ↗</a>
+           target="_blank" class="btn secondary">LinkedIn Profile ↗</a>
     </div>
 
     <h2 class="section-title">Technologies & Tools</h2>
@@ -196,6 +240,18 @@ footer {
         <div class="tech"><strong>Kubernetes</strong> Orchestration</div>
         <div class="tech"><strong>Argo CD</strong> GitOps</div>
         <div class="tech"><strong>GitHub</strong> Version Control</div>
+    </div>
+
+    <div class="workflow">
+        <h3>⚙ End-to-End CI/CD Workflow</h3>
+        <p>
+            GitHub Push → Jenkins Pipeline → Maven Build → SonarQube
+            Analysis → Docker Image Build & Push → Kubernetes Deployment
+            → Argo CD Synchronization.
+            <br>
+            Every code change triggers an automated workflow to build,
+            validate and deploy the updated application.
+        </p>
     </div>
 
 </main>
