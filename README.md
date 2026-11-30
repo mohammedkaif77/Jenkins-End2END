@@ -1,8 +1,5 @@
 # Jenkins Pipeline for Java based application using Maven, SonarQube, Argo CD, Helm and Kubernetes
 
-## CI/CD Architecture Diagram
-
-![CI/CD Pipeline Architecture]("C:\Users\kaifm\Downloads\architecture.png.png")
 
 Prerequisites:
 
